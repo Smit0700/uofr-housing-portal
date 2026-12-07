@@ -1,0 +1,5 @@
+Put the MySQL Connector/J jar file in this folder, for example:
+  mysql-connector-j-9.x.x.jar
+
+Download: https://dev.mysql.com/downloads/connector/j/
+Choose "Platform Independent", download the ZIP, and copy the .jar file from inside it here.

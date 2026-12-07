@@ -1,0 +1,51 @@
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">{{today}} &middot; Signed in as {{user}}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="/admin/visitors/new">+ New visitor entry</a>
+  </div>
+</div>
+
+<div class="stats">
+  <a class="stat" href="/admin/visitors?date=today">
+    <span class="stat-label">Visitors today</span>
+    <span class="stat-value">{{todayCount}}</span>
+  </a>
+  <a class="stat" href="/admin/visitors?status=inside">
+    <span class="stat-label">Inside right now</span>
+    <span class="stat-value">{{insideCount}}</span>
+  </a>
+  <a class="stat" href="/admin/visitors">
+    <span class="stat-label">Last 7 days</span>
+    <span class="stat-value">{{weekCount}}</span>
+  </a>
+  <a class="stat" href="/admin/events">
+    <span class="stat-label">Upcoming events</span>
+    <span class="stat-value">{{eventCount}}</span>
+  </a>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head">
+      <h2>Recent entries</h2>
+      <a href="/admin/visitors">View all</a>
+    </div>
+    <div class="table-scroll">
+      <table class="table compact">
+        <thead><tr><th>When</th><th>Visitor</th><th>Flat</th><th>Purpose</th><th>Status</th></tr></thead>
+        <tbody>{{recent}}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Next events</h2>
+      <a href="/admin/events">Manage</a>
+    </div>
+    {{nextEvents}}
+  </section>
+</div>

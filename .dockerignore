@@ -1,0 +1,5 @@
+.env
+.git
+out
+lib/*.jar
+*.md

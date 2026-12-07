@@ -1,0 +1,47 @@
+<div class="page-head">
+  <div>
+    <h1>New visitor entry</h1>
+    <p class="muted">Fill this in when someone arrives at the gate. Fields with * are required.</p>
+  </div>
+</div>
+
+<form class="card form" method="post" action="/admin/visitors">
+  {{error}}
+  <div class="form-grid">
+    <label>Visitor name *
+      <input name="visitor_name" value="{{visitor_name}}" maxlength="100" required autofocus>
+    </label>
+    <label>Phone
+      <input name="phone" type="tel" value="{{phone}}" maxlength="20" inputmode="tel">
+    </label>
+    <label>Block *
+      <input name="block" value="{{block}}" maxlength="10" list="blocks" required autocomplete="off">
+    </label>
+    <label>Room / flat no. *
+      <input name="room" value="{{room}}" maxlength="10" required>
+    </label>
+    <label>Resident to meet
+      <input name="resident_name" value="{{resident_name}}" maxlength="100">
+    </label>
+    <label>Purpose *
+      <select name="purpose" required>{{purposeOptions}}</select>
+    </label>
+    <label>Number of people
+      <input name="people_count" type="number" min="1" max="50" value="{{people_count}}">
+    </label>
+    <label>Vehicle number
+      <input name="vehicle_no" value="{{vehicle_no}}" maxlength="20" autocomplete="off">
+    </label>
+    <label>Entry time
+      <input name="entry_time" type="datetime-local" value="{{entry_time}}">
+    </label>
+    <label class="span-all">Notes
+      <input name="notes" value="{{notes}}" maxlength="255" placeholder="ID shown, parcel details, etc.">
+    </label>
+  </div>
+  <datalist id="blocks">{{blockList}}</datalist>
+  <div class="form-actions">
+    <a class="btn" href="/admin/visitors">Cancel</a>
+    <button class="btn btn-primary" type="submit">Save entry</button>
+  </div>
+</form>

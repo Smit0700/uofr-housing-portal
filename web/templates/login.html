@@ -1,0 +1,14 @@
+<div class="auth-wrap">
+  <form class="card auth-card" method="post" action="/login">
+    <h1>Staff login</h1>
+    <p class="muted">Sign in to record visitors and manage events.</p>
+    {{error}}
+    <label>Username
+      <input name="username" value="{{username}}" autocomplete="username" required autofocus>
+    </label>
+    <label>Password
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+  </form>
+</div>

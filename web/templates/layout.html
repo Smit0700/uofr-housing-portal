@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · {{society}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{bodyClass}}">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{brandHref}}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        </span>
+        <span>{{society}}</span>
+      </a>
+      <nav class="nav">{{nav}}</nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    {{flash}}
+    {{content}}
+  </main>
+
+  <footer class="wrap footer">{{society}} &middot; Visitors &amp; events</footer>
+</body>
+</html>

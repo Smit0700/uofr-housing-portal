@@ -1,0 +1,40 @@
+<div class="page-head">
+  <div>
+    <h1>Visitor log</h1>
+    <p class="muted">{{count}} &middot; Click a column heading to sort.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="/admin/visitors.csv?{{csvQuery}}">Export CSV</a>
+    <a class="btn btn-primary" href="/admin/visitors/new">+ New entry</a>
+  </div>
+</div>
+
+<form class="card filters" method="get" action="/admin/visitors">
+  <input type="hidden" name="sort" value="{{sort}}">
+  <input type="hidden" name="dir" value="{{dir}}">
+  <label>Date
+    <input type="date" name="date" value="{{date}}">
+  </label>
+  <label>Block
+    <select name="block">{{blockOptions}}</select>
+  </label>
+  <label>Status
+    <select name="status">{{statusOptions}}</select>
+  </label>
+  <label class="grow">Search
+    <input type="search" name="q" value="{{q}}" placeholder="Name, phone, vehicle, resident or room">
+  </label>
+  <div class="filter-buttons">
+    <button class="btn btn-primary" type="submit">Apply</button>
+    <a class="btn" href="/admin/visitors">Reset</a>
+  </div>
+</form>
+
+<div class="card table-card">
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr>{{headers}}<th><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>{{rows}}</tbody>
+    </table>
+  </div>
+</div>

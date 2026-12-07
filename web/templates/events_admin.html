@@ -1,0 +1,46 @@
+<div class="page-head">
+  <div>
+    <h1>Events</h1>
+    <p class="muted">Events you publish here appear on the public page for everyone.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="/">View public page</a>
+  </div>
+</div>
+
+<div class="events-layout">
+  <form class="card form" method="post" action="/admin/events">
+    <h2>Create an event</h2>
+    {{error}}
+    <label>Title *
+      <input name="title" value="{{title}}" maxlength="150" required>
+    </label>
+    <div class="form-grid three">
+      <label>Date *
+        <input type="date" name="event_date" value="{{event_date}}" required>
+      </label>
+      <label>Starts
+        <input type="time" name="start_time" value="{{start_time}}">
+      </label>
+      <label>Ends
+        <input type="time" name="end_time" value="{{end_time}}">
+      </label>
+    </div>
+    <label>Location
+      <input name="location" value="{{location}}" maxlength="150" placeholder="Clubhouse, Central lawn, ...">
+    </label>
+    <label>Description
+      <textarea name="description" rows="5" maxlength="2000">{{description}}</textarea>
+    </label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Publish event</button>
+    </div>
+  </form>
+
+  <div>
+    <h2 class="section-title">Upcoming</h2>
+    <div class="event-list">{{upcoming}}</div>
+    <h2 class="section-title">Past</h2>
+    <div class="event-list past">{{past}}</div>
+  </div>
+</div>
