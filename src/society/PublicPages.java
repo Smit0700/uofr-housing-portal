@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 final class PublicPages {
     private static final int MAX_FAILED_LOGINS = 5;
     private static final long LOCK_MILLIS = 15 * 60 * 1000L;
-    /** ip -> {failed attempts, time of first failure} */
+    /** "ip|username" -> {failed attempts, time of first failure}. Kept in memory, so a restart clears it. */
     private static final ConcurrentHashMap<String, long[]> FAILED = new ConcurrentHashMap<>();
 
     private PublicPages() {}
@@ -52,9 +52,11 @@ final class PublicPages {
     }
 
     static void login(Req r) throws Exception {
-        String ip = r.ip();
         String username = r.f("username");
         String password = r.form.containsKey("password") ? r.form.get("password") : "";
+        // Lock one username from one address, so many people sharing a network (campus Wi-Fi,
+        // Docker on a laptop) do not lock each other out.
+        String ip = r.ip() + "|" + username.toLowerCase(java.util.Locale.ROOT);
 
         if (isLocked(ip)) {
             renderLogin(r, username, "Too many failed attempts. Please wait 15 minutes and try again.");
