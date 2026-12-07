@@ -1,0 +1,11 @@
+# Railway deployment settings (https://railway.com). Railway reads this file
+# automatically when you deploy this repository. See README: "Deploying on Railway".
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

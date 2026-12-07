@@ -1,3 +1,5 @@
 .env
 out/
 lib/*.jar
+.devcontainer/login.txt
+.devcontainer/.demo-loaded

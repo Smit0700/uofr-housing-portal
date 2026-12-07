@@ -73,6 +73,17 @@ final class Http {
         if (origin == null) {
             return true;
         }
+        // Extra site addresses allowed to post forms, e.g. a GitHub Codespaces URL, where the
+        // browser's address differs from the Host header the app receives.
+        for (String allowed : Config.get("ALLOWED_ORIGINS", "").split(",")) {
+            String a = allowed.trim();
+            while (a.endsWith("/")) {
+                a = a.substring(0, a.length() - 1);
+            }
+            if (!a.isEmpty() && a.equalsIgnoreCase(origin)) {
+                return true;
+            }
+        }
         String host = ex.getRequestHeaders().getFirst("Host");
         try {
             URI u = new URI(origin);

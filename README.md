@@ -3,7 +3,9 @@
 A web app for residence housing staff to log visitors and publish events, built with **Java**, **MySQL** and **HTML/CSS**.
 The name shown on every page comes from `SOCIETY_NAME` in `.env`.
 
-- **Deploy on a server:** see [Deploying on a server](#deploying-on-a-server) (Docker, with automatic HTTPS).
+- **Try it in your browser:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Smit0700/uofr-housing-portal) (see [GitHub Codespaces](#github-codespaces-testing-and-demos)).
+- **Host it online from GitHub:** see [Deploying on Railway](#deploying-on-railway).
+- **Deploy on your own server:** see [Deploying on a server](#deploying-on-a-server) (Docker, with automatic HTTPS).
 - **Run on your own computer:** see [Setup (Windows)](#setup-windows).
 
 - **Public page** (`/`): anyone can see upcoming and recent residence events.
@@ -211,3 +213,49 @@ docker compose exec -T db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYS
 ### Privacy
 The visitor log holds personal information (names, phone numbers, room numbers).
 Before using it for real, check the university's privacy rules (in Saskatchewan, LA FOIP applies to universities) on how long visitor records may be kept, and delete or export old entries regularly.
+
+## GitHub Codespaces (testing and demos)
+
+Codespaces runs the whole site (MySQL, app and web server) in a cloud computer, straight from GitHub. You don't install anything.
+
+1. On the repository page, click **Code → Codespaces → Create codespace on main** (or the badge at the top of this README).
+2. Wait 2–4 minutes. The setup makes a `.env` with random passwords, starts everything and loads demo data.
+3. Open the **PORTS** tab and click the globe icon next to port **80**.
+4. Log in with the username and password in `.devcontainer/login.txt`.
+
+Good to know:
+- The site link is private to your GitHub account. To show someone, right-click port 80 → **Port Visibility → Public**.
+- A Codespace stops after about 30 minutes of no use, and personal accounts get a limited number of free hours each month. Stop or delete Codespaces you aren't using (github.com/codespaces).
+- Use it for testing and demos only, not for real visitor records.
+
+## Deploying on Railway
+
+[Railway](https://railway.com) runs the app from this GitHub repository and gives it a public HTTPS address. Each `git push` to `main` redeploys it automatically. Railway is a paid service after its trial, so check its current pricing.
+
+1. Sign in at https://railway.com with your GitHub account.
+2. **New Project → Deploy from GitHub repo →** choose `uofr-housing-portal`. Railway finds the `Dockerfile` and `railway.toml` and starts building.
+3. In the same project, click **+ Create → Database → MySQL**. Leave its name as **MySQL**.
+4. Open your app service → **Variables → Raw Editor**, paste this, and replace the three `change-...` values:
+
+   ```
+   DB_URL=jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}?useSSL=false&allowPublicKeyRetrieval=true
+   DB_USER=${{MySQL.MYSQLUSER}}
+   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   SESSION_SECRET=change-to-a-long-random-string-at-least-32-characters
+   ADMIN_USERNAME=admin
+   ADMIN_PASSWORD=change-to-a-strong-password
+   SOCIETY_NAME=University of Regina Housing
+   SOCIETY_BLOCKS=A,B,C,D
+   COOKIE_SECURE=true
+   TRUST_PROXY=true
+   TZ=America/Regina
+   ```
+
+   The `${{MySQL....}}` parts are filled in by Railway from the MySQL database. Don't set `PORT`: Railway provides it.
+5. Open the app service → **Settings → Networking → Generate Domain**. That gives you a link like `https://uofr-housing-portal-production.up.railway.app`.
+6. Open the link and log in with `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
+
+To add more staff on Railway, use the service's shell (or the Railway CLI) and run:
+`java -cp 'out:lib/*' society.App create-admin guard1 their-password`
+
+You can also connect your own domain under **Settings → Networking → Custom Domain**.
